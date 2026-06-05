@@ -1,10 +1,15 @@
-function calcAverageCalories(calorieData) {
-  if (calorieData.length === 0) {
+function calcAverageCalories(days) {
+  if (days.length === 0) {
     return 0;
   }
 
-  const totalCalories = calorieData.reduce((sum, dayData) => sum + dayData.calories, 0);
-  return totalCalories / calorieData.length;
+  let totalCalories = 0;
+
+  for (let i = 0; i < days.length; i += 1) {
+    totalCalories += days[i].calories;
+  }
+
+  return totalCalories / days.length;
 }
 
 console.log(
